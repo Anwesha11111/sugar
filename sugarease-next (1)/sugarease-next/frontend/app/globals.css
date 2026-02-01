@@ -1,0 +1,324 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Screenshot matching color palette */
+  --primary: #3b82f6;
+  /* Blue from CTA */
+  --primary-hover: #2563eb;
+  --secondary: #22c55e;
+  /* Green for helper buttons */
+  --accent: #f59e0b;
+  --critical: #ef4444;
+  /* Red for SOS and Emergency icons */
+  --background: #f0fdfa;
+  /* Mint/Sage background from screenshot */
+  --card-bg: #ffffff;
+  --foreground: #1e293b;
+  /* Dark Slate */
+  --muted: #64748b;
+  --border: #e2e8f0;
+
+  --nav-active: #ef4444;
+  /* Red underline for active nav */
+
+  /* Elderly-first typography - Responsive sizes */
+  --font-base: 'Outfit', 'Inter', system-ui, sans-serif;
+  --text-base: clamp(18px, 2.5vw, 20px);
+  --text-lg: clamp(20px, 3vw, 24px);
+  --text-xl: clamp(24px, 4vw, 32px);
+  --text-2xl: clamp(32px, 6vw, 48px);
+  /* Hero title size */
+
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --radius: 24px;
+  /* Very rounded corners as seen in screenshot */
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-base);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  color: var(--foreground);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  color: #1e3a8a;
+  /* Deep blue from screenshot */
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-size: var(--text-xl);
+  margin-bottom: 16px;
+}
+
+button,
+a {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(20px, 5vw, 40px) clamp(16px, 4vw, 24px);
+}
+
+.hero-subtitle {
+  font-size: 28px;
+  color: #334155;
+  margin-bottom: 40px;
+  max-width: 500px;
+}
+
+/* Card matching screenshot */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+  transition: transform 0.2s ease;
+}
+
+.feature-card {
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+.feature-card h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.feature-card p {
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* Form elements for older users */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 16px;
+  font-size: 20px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  margin-bottom: 16px;
+  font-family: inherit;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.1);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 32px;
+  font-size: 20px;
+  font-weight: 600;
+  border-radius: 14px;
+  border: none;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+/* CTA Button matching screenshot */
+.btn-cta {
+  background: var(--primary);
+  color: white;
+  padding: 16px 32px;
+  border-radius: 9999px;
+  /* Pill shape */
+  font-weight: 700;
+  font-size: 22px;
+  display: inline-flex;
+  align-items: center;
+  box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3);
+  margin-bottom: 24px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background-color: var(--secondary);
+  color: white;
+}
+
+.btn-critical {
+  background-color: var(--critical);
+  color: white;
+  font-size: 24px;
+  padding: 24px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Dashboard spacing */
+.grid {
+  display: grid;
+  gap: 24px;
+}
+
+/* Navigation matching screenshot overlay-style */
+.nav-header {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  gap: 40px;
+  padding: 24px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.nav-link {
+  font-weight: 600;
+  color: #475569;
+  font-size: 18px;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.nav-link.active {
+  color: #1e293b;
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--nav-active);
+  border-radius: 999px;
+}
+
+/* Image containment */
+.hero-img-container {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.hero-img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.flex-hero {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  padding: 60px 0;
+}
+
+@media (max-width: 968px) {
+  .flex-hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Refined Navbar Styles */
+.nav-header {
+  max-width: 1200px !important;
+  flex-wrap: wrap !important;
+  /* Allow wrapping on mobile */
+  /* Remove overflow-x: auto; to avoid scrollbar on small header */
+  overflow-x: visible;
+  gap: 12px !important;
+  padding: 16px 20px !important;
+  justify-content: center;
+}
+
+.btn-nav {
+  padding: 8px 16px !important;
+  /* Reduced padding */
+  font-size: 16px !important;
+  /* Reduced font size */
+  font-weight: 700;
+  border-radius: 12px;
+  text-decoration: none !important;
+  /* Remove underline */
+  background: white;
+  color: var(--foreground);
+  border: 1px solid var(--border) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  /* Prevent text wrapping inside button */
+}
+
+.btn-nav:hover {
+  border-color: var(--primary) !important;
+  color: var(--primary);
+}
+
+/* Ensure no underlines on nav-related links */
+.nav-header a {
+  text-decoration: none !important;
+}
+
+.progress-bar-container {
+  height: 10px;
+  background: #f1f5f9;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  border-radius: 999px;
+}
